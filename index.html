@@ -1,0 +1,882 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Amier Danial Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Amier Danial – Data & AI graduate. Python, SQL, Power BI, LLM and RAG pipelines. Ex-PETRONAS intern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: dark-first "signal" page. Hero with a live data-network canvas and a detection-box portrait, a SQL "query" about section,
+   filterable project grid that opens case-study dialogs, a career timeline, skills that show where they were used, and a contact block. */
+:root{
+  --bg:#071114; --surface:#0C1B20; --surface-2:#11262D; --line:#1C3640; --ink:#E7F0ED; --muted:#91A8AC; --faint:#5E777C;
+  --accent:#3DDBA8; --accent-ink:#04201A; --accent-soft:rgba(61,219,168,.12); --gold:#F2B84B; --gold-soft:rgba(242,184,75,.13); --sky:#7CC7FF;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:16px; color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#F2F6F4; --surface:#FFFFFF; --surface-2:#E6EFEB; --line:#D2DED9; --ink:#0B1A1F; --muted:#4F6168; --faint:#8A9BA0;
+  --accent:#0A7C5B; --accent-ink:#FFFFFF; --accent-soft:rgba(10,124,91,.10); --gold:#946411; --gold-soft:rgba(148,100,17,.11); --sky:#1F6FB2; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F2F6F4; --surface:#FFFFFF; --surface-2:#E6EFEB; --line:#D2DED9; --ink:#0B1A1F; --muted:#4F6168; --faint:#8A9BA0;
+  --accent:#0A7C5B; --accent-ink:#FFFFFF; --accent-soft:rgba(10,124,91,.10); --gold:#946411; --gold-soft:rgba(148,100,17,.11); --sky:#1F6FB2; color-scheme:light}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kicker{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.04em}
+.kicker::before{content:"> ";opacity:.6}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* progress + nav */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--sky));z-index:70}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px) saturate(1.3);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.05rem}
+.logo:hover{text-decoration:none}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-style:normal;font-family:var(--mono);font-size:.8rem;font-weight:700}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.links a{display:block;padding:7px 12px;border-radius:8px;color:var(--muted);font-size:.9rem;font-weight:500;white-space:nowrap}
+.links a:hover{color:var(--ink);text-decoration:none;background:var(--surface-2)}
+.links a.on{color:var(--accent);background:var(--accent-soft)}
+.nav .cta-mini{flex:none}
+@media (max-width:820px){.links{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:11px;font:600 .95rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn svg{width:18px;height:18px}
+.btn.sm{padding:8px 14px;font-size:.86rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 56px);padding-bottom:56px;border-bottom:1px solid var(--line)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+.hero .wrap>*{min-width:0}
+.hello{font-family:var(--mono);font-size:.9rem;color:var(--muted)}
+.hello b{color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);font-weight:800;margin-top:14px}
+.hero h1 .dot{color:var(--accent)}
+.tag{margin-top:16px;font-size:clamp(1.15rem,2.1vw,1.5rem);font-family:var(--display);font-weight:500;color:var(--ink);max-width:24ch;line-height:1.3}
+.tag u{text-decoration:none;background:linear-gradient(transparent 62%,var(--accent-soft) 62%);}
+.role{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:4px 10px;margin-top:22px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-family:var(--mono);font-size:.88rem;color:var(--muted)}
+.role .pulse{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.role #role{color:var(--ink);font-weight:500;display:inline-block;min-width:15ch}
+@media (max-width:520px){.role{border-radius:14px}}
+.hero .lede{margin-top:20px;color:var(--muted);max-width:58ch;font-size:1.05rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.facts span{font-size:.82rem;padding:5px 11px;border-radius:8px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+
+/* detection-box portrait */
+.portrait{position:relative;justify-self:center;width:min(100%,380px)}
+.portrait .frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--surface);aspect-ratio:1/1.08}
+.portrait .frame img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+.bbox{position:absolute;left:24%;top:16%;width:52%;height:50%;border:2px solid var(--accent);border-radius:6px;box-shadow:0 0 0 9999px rgba(4,14,16,.12)}
+.bbox::before,.bbox::after{content:"";position:absolute;width:14px;height:14px;border:3px solid var(--accent)}
+.bbox::before{left:-6px;top:-6px;border-right:0;border-bottom:0}
+.bbox::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.bbox b{position:absolute;left:-2px;top:-30px;white-space:nowrap;font-family:var(--mono);font-size:.74rem;font-weight:500;padding:3px 8px;border-radius:6px 6px 6px 0;background:var(--accent);color:var(--accent-ink)}
+.scan{position:absolute;left:0;right:0;height:40%;top:-40%;background:linear-gradient(transparent,color-mix(in srgb,var(--accent) 22%,transparent));animation:scan 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes scan{0%{top:-40%}55%,100%{top:100%}}
+.float{position:absolute;font-family:var(--mono);font-size:.78rem;padding:7px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.22);animation:bob 6s ease-in-out infinite;white-space:nowrap}
+.float em{font-style:normal;color:var(--accent)}
+.f1{left:-28px;top:18%}.f2{right:-22px;top:46%;animation-delay:-2s}.f3{left:-14px;bottom:8%;animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.f2 em{color:var(--gold)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:56px}.portrait{width:min(86%,340px)}.f1{left:-10px}.f2{right:-8px}}
+
+/* ticker */
+.ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.ticker .track{display:flex;gap:48px;width:max-content;padding-block:14px;animation:tick 38s linear infinite;font-family:var(--mono);font-size:.88rem;color:var(--muted)}
+.ticker .track span::before{content:"◆";color:var(--accent);margin-right:12px;font-size:.6rem;vertical-align:2px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:88px;scroll-margin-top:60px}
+.head{display:grid;gap:12px;margin-bottom:40px;max-width:760px}
+.head h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:800}
+.head p{color:var(--muted);font-size:1.05rem}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+
+/* impact stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{padding:22px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--accent);line-height:1}
+.stat span{display:block;margin-top:10px;color:var(--muted);font-size:.9rem}
+.stat.g b{color:var(--gold)}
+@media (max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+
+/* about: query window */
+.about{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.about>*{min-width:0}
+.about .txt{display:grid;gap:16px;color:var(--muted);font-size:1.05rem}
+.about .txt strong{color:var(--ink);font-weight:600}
+.term{border-radius:var(--r);border:1px solid var(--line);background:#06100f;color:#D9E7E3;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+:root[data-theme="light"] .term{box-shadow:0 18px 40px rgba(10,30,30,.18)}
+.term .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #17302d;background:#0a1817}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2a3f3c}
+.term .bar i:nth-child(1){background:#ff6b6b}.term .bar i:nth-child(2){background:#f2b84b}.term .bar i:nth-child(3){background:#3ddba8}
+.term .bar span{margin-left:8px;font-family:var(--mono);font-size:.78rem;color:#7d9894}
+.term pre{margin:0;padding:18px 20px 6px;font-family:var(--mono);font-size:.86rem;line-height:1.7;white-space:pre-wrap}
+.kw{color:#7cc7ff}.id{color:#3ddba8}.cm{color:#5f7d79}
+.res{overflow-x:auto;padding:6px 20px 16px}
+.res table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.82rem;min-width:430px}
+.res th{text-align:left;color:#7d9894;font-weight:500;border-bottom:1px dashed #23403c;padding:7px 8px}
+.res td{padding:7px 8px;border-bottom:1px solid #102423;transition:background .3s,color .3s}
+.res td:last-child{color:#3ddba8;font-weight:500}
+.res tr.hot td{background:rgba(61,219,168,.09)}
+.term .foot{padding:10px 20px 14px;font-family:var(--mono);font-size:.76rem;color:#5f7d79;border-top:1px solid #102423}
+.caret{display:inline-block;width:8px;height:1em;background:#3ddba8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+
+/* experience */
+.xp{display:grid;grid-template-columns:1.5fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface)}
+.xp>*{min-width:0}
+.xp .main{padding:36px}
+.xp .side{padding:36px;background:var(--surface-2);border-left:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.co{display:flex;align-items:center;gap:14px}
+.co .badge{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-weight:700;flex:none}
+.co h3{font-size:1.45rem}
+.co p{color:var(--muted);font-size:.92rem;margin-top:2px}
+.proj-pill{margin-top:22px;padding:14px 16px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));font-size:.95rem}
+.proj-pill small{display:block;font-family:var(--mono);color:var(--accent);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+ul.pts{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+ul.pts li{display:grid;grid-template-columns:22px 1fr;gap:8px;color:var(--muted)}
+ul.pts li::before{content:"→";color:var(--accent);font-family:var(--mono)}
+ul.pts b{color:var(--ink);font-weight:600}
+.big{padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.big b{display:block;font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--accent)}
+.big span{display:block;margin-top:6px;color:var(--muted);font-size:.88rem}
+.compare{display:grid;gap:8px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.compare .row{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+.compare .bar{height:10px;border-radius:99px;background:var(--line)}
+.compare .bar.before{width:100%;background:color-mix(in srgb,var(--gold) 70%,var(--line))}
+.compare .bar.after{width:9%;background:var(--accent)}
+.note{font-size:.8rem;color:var(--faint)}
+.side img{width:100%;border-radius:12px;display:block;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.chip{font-family:var(--mono);font-size:.74rem;padding:4px 9px;border-radius:7px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+@media (max-width:900px){.xp{grid-template-columns:1fr}.xp .side{border-left:0;border-top:1px solid var(--line)}.xp .main,.xp .side{padding:24px}}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font:500 .88rem var(--body);padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .15s}
+.filters button:hover{color:var(--ink);border-color:var(--faint)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button span{font-family:var(--mono);font-size:.76rem;opacity:.6;margin-left:4px}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.pcard{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.pcard.wide{grid-column:span 3}
+.pcard.hero-card{grid-column:span 6;flex-direction:row}
+.pcard .pimg{position:relative;overflow:hidden;background:#0b1518;aspect-ratio:16/10;max-width:100%}
+.pcard .pimg img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s}
+.pcard:hover .pimg img{transform:scale(1.04)}
+.pcard.hero-card .pimg{flex:1.2;aspect-ratio:auto;min-height:340px}
+.pcard.hero-card .pimg img{object-fit:contain}
+.pcard .pbody{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.pcard.hero-card .pbody{flex:1;padding:36px;justify-content:center}
+.pcard .meta{font-family:var(--mono);font-size:.74rem;color:var(--faint);text-transform:uppercase;letter-spacing:.07em}
+.pcard h3{font-size:1.35rem}
+.pcard.hero-card h3{font-size:2rem}
+.pcard p{color:var(--muted);font-size:.94rem}
+.pcard .open{margin-top:auto;padding-top:10px;font-weight:600;color:var(--accent);font-size:.9rem}
+.pcard .open::after{content:" →";transition:margin .2s}
+.pcard:hover .open::after{margin-left:4px}
+.awards{display:flex;flex-wrap:wrap;gap:6px}
+.aw{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold)}
+.ribbon{position:absolute;top:12px;left:12px;z-index:2}
+.pcard[hidden]{display:none!important}
+@media (max-width:980px){.pcard,.pcard.wide{grid-column:span 3}.pcard.hero-card{grid-column:span 6;flex-direction:column}.pcard.hero-card .pimg{min-height:0;aspect-ratio:16/11}.pcard.hero-card .pbody{padding:24px}}
+@media (max-width:640px){.pgrid{grid-template-columns:1fr}.pcard,.pcard.wide,.pcard.hero-card{grid-column:auto}.pcard.hero-card h3{font-size:1.5rem}}
+
+/* dialog */
+dialog{width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(3,10,12,.72);backdrop-filter:blur(4px)}
+.dlg{display:grid;grid-template-columns:1.15fr 1fr;max-height:calc(100dvh - 26px)}
+.dlg>*{min-width:0}
+.gal{background:#081316;display:flex;flex-direction:column;min-height:0}
+.gal .main{flex:1;display:grid;place-items:center;min-height:260px;padding:14px}
+.gal .main img{max-height:min(62dvh,560px);width:auto;max-width:100%;object-fit:contain;border-radius:10px}
+.gal .thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto;border-top:1px solid #15292b}
+.gal .thumbs button{flex:none;width:64px;height:64px;border-radius:9px;overflow:hidden;border:2px solid transparent;padding:0;background:#0f1f22;cursor:pointer;opacity:.6}
+.gal .thumbs button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.gal .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:28px;overflow-y:auto;display:grid;gap:18px;align-content:start}
+.info .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.info h3{font-size:1.7rem}
+.x{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:1.2rem;cursor:pointer}
+.info h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:500}
+.info p,.info li{color:var(--muted);font-size:.95rem}
+.info ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.info .chips{margin-top:0}
+@media (max-width:820px){.dlg{grid-template-columns:1fr;overflow-y:auto}.gal .main img{max-height:42dvh}.info{overflow:visible}}
+
+/* timeline */
+.tl{position:relative;display:grid;gap:0}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line);transform:translateX(-1px)}
+.ev{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-block:14px}
+.ev>div{min-width:0}
+.ev .card{padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.ev:nth-child(odd) .card{grid-column:1;text-align:right}
+.ev:nth-child(even) .card{grid-column:2}
+.ev::after{content:"";position:absolute;left:50%;top:32px;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--bg);border:3px solid var(--accent)}
+.ev.award::after{border-color:var(--gold);background:var(--gold)}
+.ev.edu::after{border-color:var(--sky)}
+.ev time{font-family:var(--mono);font-size:.8rem;color:var(--faint)}
+.ev b{display:block;font-family:var(--display);font-size:1.1rem;margin-top:2px}
+.ev p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:28px;font-size:.84rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;border:2px solid var(--accent);vertical-align:-1px}
+.legend .l-aw::before{border-color:var(--gold);background:var(--gold)}
+.legend .l-ed::before{border-color:var(--sky)}
+@media (max-width:760px){.tl::before{left:7px}.ev{grid-template-columns:1fr;gap:0;padding-left:32px}.ev:nth-child(odd) .card,.ev:nth-child(even) .card{grid-column:1;text-align:left}.ev::after{left:8px}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk{padding:22px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.sk h3{font-size:1.1rem}
+.sk .chips{margin-top:14px}
+.sk .chip{cursor:default;transition:all .15s}
+.sk .chip.core{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.sk .chip:hover,.sk .chip:focus{border-color:var(--accent);color:var(--ink);outline:none}
+.used{margin-top:20px;padding:14px 18px;border-radius:12px;border:1px dashed var(--line);font-family:var(--mono);font-size:.86rem;color:var(--muted);min-height:50px}
+.used b{color:var(--accent);font-weight:500}
+@media (max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.skills{grid-template-columns:1fr}}
+
+/* beyond */
+.beyond{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.beyond>*{min-width:0}
+.pane{border-radius:20px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.pane .in{padding:28px}
+.pane img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 30%}
+.pane h3{font-size:1.4rem}
+.pane .sub{color:var(--muted);margin-top:6px;font-size:.95rem}
+.lead{list-style:none;margin:6px 0 0;padding:0}
+.lead li{display:grid;grid-template-columns:1fr auto;gap:12px;padding-block:14px;border-bottom:1px solid var(--line)}
+.lead li:last-child{border-bottom:0}
+.lead li>div{min-width:0}
+.lead b{display:block;font-weight:600}
+.lead span{color:var(--muted);font-size:.9rem}
+.lead em{font-style:normal;font-family:var(--mono);font-size:.76rem;color:var(--faint);white-space:nowrap}
+@media (max-width:900px){.beyond{grid-template-columns:1fr}}
+
+/* contact */
+.contact{position:relative;overflow:hidden;border-radius:28px;padding:56px;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.contact>*{min-width:0;position:relative}
+.contact::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(closest-side,var(--accent-soft),transparent);pointer-events:none}
+.contact h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800}
+.contact h2 span{color:var(--accent)}
+.contact p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+.now{margin-top:22px;display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:.84rem;color:var(--muted);padding:8px 14px;border-radius:10px;background:var(--surface-2)}
+.now b{color:var(--ink);font-weight:500}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.crow+.crow{margin-top:12px}
+.crow>div{min-width:0}
+.crow small{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.crow .v{font-weight:600;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.crow a.v{color:var(--ink)}
+@media (max-width:900px){.contact{grid-template-columns:1fr;padding:32px 24px}}
+
+/* 30-second summary */
+#tldr{width:min(720px,calc(100vw - 24px))}
+.tl-in{padding:32px;display:grid;gap:22px;max-height:calc(100dvh - 30px);overflow-y:auto}
+.tl-in h3{font-size:1.8rem}
+.tl-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tl-cols>div{padding:16px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);min-width:0}
+.tl-cols h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-weight:500}
+.tl-cols ul{margin:0;padding-left:18px;display:grid;gap:5px;color:var(--muted);font-size:.92rem}
+.tl-cols ul b{color:var(--ink);font-weight:600}
+@media (max-width:640px){.tl-cols{grid-template-columns:1fr}.tl-in{padding:22px}}
+
+.dl-note{min-height:1.2em;margin-top:10px;font-size:.84rem;color:var(--muted)}
+footer{padding-block:36px 48px;color:var(--faint);font-size:.86rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>AD</i>Amier Danial</a>
+    <ul class="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+    <a class="btn primary sm cta-mini" href="#contact">Hire me</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="hello">hello, world. I'm <b>Amier</b> 👋</p>
+      <h1>Amier Danial<span class="dot">.</span></h1>
+      <p class="tag">I turn messy data into <u>tools people actually use</u>.</p>
+      <div class="role" aria-live="polite"><span class="pulse"></span>open to roles as&nbsp;<span id="role">AI &amp; Digital Transformation Analyst</span></div>
+      <p class="lede">Big Data Analytics graduate from Universiti Teknologi PETRONAS. At PETRONAS I built an LLM compliance system that cut engineering document reviews from hours to under 15 minutes, and my final year project won two international awards.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn" type="button" id="open-tldr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30-second summary</button>
+        <a class="btn dl" href="files/Amier_Danial_Resume.pdf" target="_blank" rel="noopener" data-file="Amier_Danial_Resume.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download CV</a>
+      </div>
+      <p class="dl-note" id="dl-note" role="status"></p>
+      <div class="facts"><span>📍 Kajang, Selangor</span><span>🎓 UTP · CGPA 3.51</span><span>💼 Ex-PETRONAS</span></div>
+    </div>
+
+    <div class="portrait">
+      <div class="frame">
+        <img src="img/profile.jpg" alt="Portrait of Amier Danial" width="640" height="640">
+        <div class="scan" aria-hidden="true"></div>
+        <div class="bbox" aria-hidden="true"><b>candidate · match 0.99</b></div>
+      </div>
+      <div class="float f1" aria-hidden="true"><em>●</em> RAG pipeline · 3,833 vectors</div>
+      <div class="float f2" aria-hidden="true"><em>★</em> Gold · IICIPC 2026</div>
+      <div class="float f3" aria-hidden="true"><em>↓</em> review: hours → &lt;15 min</div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Python</span><span>SQL</span><span>Power BI</span><span>RAG</span><span>LLM APIs</span><span>FAISS</span><span>FastAPI</span><span>Flutter</span><span>D3.js</span><span>Oracle</span><span>Firebase</span><span>MediaPipe</span><span>ESP32</span><span>pandas</span><span>Copilot Studio</span>
+    <span>Python</span><span>SQL</span><span>Power BI</span><span>RAG</span><span>LLM APIs</span><span>FAISS</span><span>FastAPI</span><span>Flutter</span><span>D3.js</span><span>Oracle</span><span>Firebase</span><span>MediaPipe</span><span>ESP32</span><span>pandas</span><span>Copilot Studio</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="stats" style="margin-bottom:72px">
+      <div class="stat"><b class="mono">99%</b><span>accuracy finding errors in engineering documents at PETRONAS</span></div>
+      <div class="stat"><b class="mono">555+</b><span>engineering rules codified into an AI review system</span></div>
+      <div class="stat g"><b class="mono">3</b><span>international awards in 2026</span></div>
+      <div class="stat"><b class="mono">4</b><span>countries in my award-winning gPBL team</span></div>
+    </div>
+    <div class="about">
+      <div>
+        <div class="head" style="margin-bottom:24px">
+          <p class="kicker">about</p>
+          <h2>Data person who likes to ship.</h2>
+        </div>
+        <div class="txt">
+          <p>I'm a <strong>Bachelor of IT (Hons) graduate in Big Data Analytics</strong> from Universiti Teknologi PETRONAS. I like problems where the data is messy, the stakes are real, and the answer has to end up in someone's hands as a working tool.</p>
+          <p>At <strong>PETRONAS</strong>, that meant turning 555+ engineering rules into an LLM system that reviews documents in minutes. In my final year, it meant a <strong>RAG-powered fitness coach</strong> that cites its research. In Hanoi, it meant an <strong>AI coach for an exercise game</strong>, built with a team from four countries.</p>
+          <p>I'm looking for my first full-time role in <strong>AI, digital transformation or data analytics</strong>.</p>
+        </div>
+      </div>
+
+      <figure class="term" style="margin:0" aria-label="Summary of my results written as a SQL query">
+        <div class="bar"><i></i><i></i><i></i><span>career.sql</span></div>
+<pre><span class="cm">-- what I've delivered, sorted by impact</span>
+<span class="kw">SELECT</span> project, metric, result
+<span class="kw">FROM</span>   <span class="id">amier.career</span>
+<span class="kw">ORDER BY</span> impact <span class="kw">DESC</span>;</pre>
+        <div class="res">
+          <table id="res">
+            <thead><tr><th>project</th><th>metric</th><th>result</th></tr></thead>
+            <tbody>
+              <tr><td>PETRONAS LLM-AER</td><td>review time</td><td>hours → &lt;15 min</td></tr>
+              <tr><td>PETRONAS LLM-AER</td><td>error accuracy</td><td>99%</td></tr>
+              <tr><td>FitCoach AI</td><td>awards</td><td>Gold + Silver</td></tr>
+              <tr><td>MagicDodge</td><td>gPBL 2026</td><td>Best Project</td></tr>
+              <tr><td>Degree</td><td>CGPA</td><td>3.51 · Dean's ×4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="foot">5 rows returned <span class="caret"></span></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section id="experience">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">experience</p>
+      <h2>Building AI tools inside an energy company.</h2>
+    </div>
+    <article class="xp">
+      <div class="main">
+        <div class="co">
+          <div class="badge">P</div>
+          <div><h3>Intern, Group Technical Solutions</h3><p>PETRONAS Technical Services Sdn. Bhd. · Kuala Lumpur · May – Dec 2025</p></div>
+        </div>
+        <div class="proj-pill"><small>Internship project</small>Large Language Model-Based Augmented Engineering Review (LLM-AER) Compliance System</div>
+        <ul class="pts">
+          <li><span>Built an LLM-powered compliance system in Python that reviews engineering documents with <b>99% accuracy</b> in identifying errors.</span></li>
+          <li><span>Cut review time from <b>several hours to under 15 minutes per document</b>, supporting PETRONAS's aim of 10–15% productivity gains.</span></li>
+          <li><span>Worked with engineers to codify <b>555+ rules and 500+ standards</b> into the system.</span></li>
+          <li><span>Connected LLM APIs and a Copilot Studio agent that report missing data, compliance risks and recommended actions.</span></li>
+          <li><span>Built a <b>Power BI dashboard</b> and data templates so teams could track and find equipment files.</span></li>
+          <li><span>Ran technical delivery for the PETRONAS Industrial Cybersecurity Roundtable (PINCER), with Exxon, ABB, Accenture and Dragos.</span></li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LLM APIs</span><span class="chip">Prompt engineering</span><span class="chip">Copilot Studio</span><span class="chip">Power BI</span><span class="chip">Excel</span></div>
+      </div>
+      <aside class="side">
+        <div class="big"><b>99%</b><span>accuracy identifying errors in engineering deliverables</span></div>
+        <div class="big"><b>&lt;15 min</b><span>review time per document, down from several hours</span></div>
+        <div class="big"><b>555+</b><span>rules and 500+ standards codified</span></div>
+        <img src="img/pincer.jpg" alt="Amier at the PETRONAS PINCER cybersecurity roundtable stage" loading="lazy">
+        <p class="note">Results confirmed in a recognition letter from two PETRONAS General Managers.</p>
+      </aside>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">projects</p>
+      <h2>Things I've built.</h2>
+      <p>Pick a card to open the full case study: the problem, what I built, and the result.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All<span>7</span></button>
+      <button type="button" data-f="ai" aria-pressed="false">AI &amp; LLMs<span>2</span></button>
+      <button type="button" data-f="data" aria-pressed="false">Data &amp; databases<span>4</span></button>
+      <button type="button" data-f="apps" aria-pressed="false">Apps<span>3</span></button>
+      <button type="button" data-f="hw" aria-pressed="false">Hardware &amp; IoT<span>1</span></button>
+    </div>
+
+    <div class="pgrid" id="pgrid">
+      <button type="button" class="pcard hero-card" data-p="fitcoach" data-tags="ai apps data">
+        <div class="pimg"><img src="img/fitcoach_app.jpg" alt="FitCoach AI app screens" loading="lazy"></div>
+        <div class="pbody">
+          <div class="awards"><span class="aw">🥇 Gold · IICIPC 2026</span><span class="aw">🥈 Silver · IAM2026</span></div>
+          <span class="meta">Final Year Project · 2026 – now</span>
+          <h3>FitCoach AI</h3>
+          <p>A fitness coach that grounds every plan and answer in sports-science research using RAG, so advice is personal and traceable. Now a full-stack Flutter + FastAPI app.</p>
+          <div class="chips" style="margin-top:6px"><span class="chip">RAG</span><span class="chip">FAISS</span><span class="chip">FastAPI</span><span class="chip">Flutter</span><span class="chip">Firebase</span></div>
+          <span class="open">Open case study</span>
+        </div>
+      </button>
+
+      <button type="button" class="pcard wide" data-p="ecommerce" data-tags="data">
+        <div class="pimg"><img src="img/ecom_dashboard.jpg" alt="Excel dashboard of e-commerce sales and delivery" loading="lazy"></div>
+        <div class="pbody">
+          <span class="meta">SQL + Excel · 2026</span>
+          <h3>E-Commerce Sales &amp; Delivery Analysis</h3>
+          <p>99,441 orders across 9 tables, cleaned and analysed in PostgreSQL. Late orders scored 2.27★ vs 4.29★ on time, tracked in an Excel dashboard with slicers.</p>
+          <span class="open">Open case study</span>
+        </div>
+      </button>
+
+      <button type="button" class="pcard wide" data-p="magicdodge" data-tags="ai hw">
+        <div class="pimg"><span class="aw ribbon">🏆 Best Project</span><img src="img/magicdodge_screens.jpg" alt="MagicDodge game screens" loading="lazy"></div>
+        <div class="pbody">
+          <span class="meta">gPBL 2026 · Hanoi, Vietnam</span>
+          <h3>MagicDodge</h3>
+          <p>An exercise game for body and mind, with a sensor wand, body tracking and the LLM coach I built.</p>
+          <span class="open">Open case study</span>
+        </div>
+      </button>
+
+      <button type="button" class="pcard wide" data-p="d3" data-tags="data">
+        <div class="pimg"><img src="img/d3_overview.jpg" alt="Consumer Shopping Insights dashboard" loading="lazy"></div>
+        <div class="pbody">
+          <span class="meta">Data Visualization · 2026</span>
+          <h3>Consumer Shopping Insights</h3>
+          <p>An interactive D3.js dashboard exploring 11,789 shoppers across 25 variables, with drill-downs and advanced charts.</p>
+          <span class="open">Open case study</span>
+        </div>
+      </button>
+
+      <button type="button" class="pcard" data-p="alertify" data-tags="apps">
+        <div class="pimg"><span class="aw ribbon">🏅 Capstone nominee</span><img src="img/alertify_sos.jpg" alt="Alertify SOS screens" loading="lazy"></div>
+        <div class="pbody">
+          <span class="meta">Capstone · 2025 · CTO</span>
+          <h3>Alertify</h3>
+          <p>A flood disaster-response app with live location, alerts and an offline prototype.</p>
+          <span class="open">Open case study</span>
+        </div>
+      </button>
+
+      <button type="button" class="pcard" data-p="hotel" data-tags="data">
+        <div class="pimg"><img src="img/hotel_schema.jpg" alt="Hotel database schema" loading="lazy"></div>
+        <div class="pbody">
+          <span class="meta">Database Systems · 2023</span>
+          <h3>Hotel Excelsior DB</h3>
+          <p>A 22-table relational schema, 19 tables built in Oracle SQL with 200+ records.</p>
+          <span class="open">Open case study</span>
+        </div>
+      </button>
+
+      <button type="button" class="pcard" data-p="linechart" data-tags="apps data">
+        <div class="pimg"><img src="img/linechart.jpg" alt="JavaFX line chart builder" loading="lazy"></div>
+        <div class="pbody">
+          <span class="meta">OOP · Java</span>
+          <h3>Line Chart Builder</h3>
+          <p>A JavaFX desktop app with login, where users add data points and watch them plot live.</p>
+          <span class="open">Open case study</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="dlg">
+    <div class="gal"><div class="main"><img id="d-img" src="" alt=""></div><div class="thumbs" id="d-thumbs"></div></div>
+    <div class="info">
+      <div class="top"><div><p class="kicker" id="d-meta"></p><h3 id="d-title" style="margin-top:6px"></h3></div><button class="x" id="d-close" type="button" aria-label="Close">×</button></div>
+      <div class="awards" id="d-awards"></div>
+      <div id="d-body" style="display:grid;gap:18px"></div>
+      <div class="chips" id="d-stack"></div>
+    </div>
+  </div>
+</dialog>
+
+<section id="journey" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">journey</p>
+      <h2>How I got here.</h2>
+    </div>
+    <div class="legend"><span>Work &amp; projects</span><span class="l-aw">Awards</span><span class="l-ed">Education</span></div>
+    <div class="tl">
+      <div class="ev award"><div class="card"><time>Nov 2026</time><b>Understanding Digital Transformation</b><p>Coursera certificate, authorised by MyDIGITAL Corporation.</p></div></div>
+      <div class="ev edu"><div class="card"><time>2026</time><b>Graduated, UTP 26th Convocation</b><p>BIT (Hons) Big Data Analytics · Second Class Upper · Dean's List ×4.</p></div></div>
+      <div class="ev award"><div class="card"><time>Sep 2026</time><b>Gold, IICIPC 2026</b><p>International poster competition, STEM category, for FitCoach AI.</p></div></div>
+      <div class="ev award"><div class="card"><time>Aug – Sep 2026</time><b>Best Project, gPBL 2026 Hanoi</b><p>MagicDodge, with Shibaura Institute of Technology and HUST.</p></div></div>
+      <div class="ev award"><div class="card"><time>Jul 2026</time><b>Silver, IAM2026</b><p>International Innovation Arsvot Malaysia, for FitCoach AI.</p></div></div>
+      <div class="ev"><div class="card"><time>May – Dec 2025</time><b>PETRONAS internship</b><p>Built the LLM-AER compliance system: 99% accuracy, hours to under 15 minutes.</p></div></div>
+      <div class="ev"><div class="card"><time>Jan 2025</time><b>Alertify, as CTO</b><p>Capstone startup project, nominated for Best Capstone.</p></div></div>
+      <div class="ev"><div class="card"><time>Jan 2025</time><b>Head of Logistics, Accessure</b><p>Animal-welfare event with Noah's Ark Ipoh: 187 participants, 7 cats adopted.</p></div></div>
+      <div class="ev"><div class="card"><time>2023</time><b>Hotel Excelsior database</b><p>First relational database project, built in Oracle SQL.</p></div></div>
+      <div class="ev edu"><div class="card"><time>May 2023</time><b>Started BIT (Hons), UTP</b><p>Majoring in Big Data Analytics, after a Foundation in IT.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">skills</p>
+      <h2>Tools I reach for.</h2>
+      <p>Hover or tap a skill to see where I've used it.</p>
+    </div>
+    <div class="skills" id="skills-grid">
+      <div class="sk"><h3>Data &amp; analytics</h3><div class="chips">
+        <span class="chip core" tabindex="0" data-u="PETRONAS LLM-AER, FitCoach AI, MagicDodge">Python</span>
+        <span class="chip core" tabindex="0" data-u="Hotel Excelsior DB (Oracle SQL)">SQL</span>
+        <span class="chip core" tabindex="0" data-u="PETRONAS equipment dashboard">Power BI</span>
+        <span class="chip" tabindex="0" data-u="FitCoach AI analytics dashboard">pandas</span>
+        <span class="chip" tabindex="0" data-u="Consumer Shopping Insights dashboard">D3.js</span>
+        <span class="chip" tabindex="0" data-u="FitCoach AI progress charts">Plotly</span>
+        <span class="chip" tabindex="0" data-u="PETRONAS data templates">Excel</span></div></div>
+      <div class="sk"><h3>AI &amp; LLMs</h3><div class="chips">
+        <span class="chip core" tabindex="0" data-u="FitCoach AI (3,833-vector knowledge base)">RAG</span>
+        <span class="chip core" tabindex="0" data-u="PETRONAS LLM-AER, MagicDodge AI coach">LLM APIs</span>
+        <span class="chip core" tabindex="0" data-u="PETRONAS LLM-AER, FitCoach safety layer">Prompt engineering</span>
+        <span class="chip" tabindex="0" data-u="FitCoach AI vector search">FAISS</span>
+        <span class="chip" tabindex="0" data-u="FitCoach AI embeddings">SentenceTransformers</span>
+        <span class="chip" tabindex="0" data-u="PETRONAS compliance agent">Copilot Studio</span>
+        <span class="chip" tabindex="0" data-u="MagicDodge body tracking">MediaPipe</span></div></div>
+      <div class="sk"><h3>Apps &amp; engineering</h3><div class="chips">
+        <span class="chip core" tabindex="0" data-u="FitCoach AI backend">FastAPI</span>
+        <span class="chip" tabindex="0" data-u="FitCoach AI, Alertify">Flutter</span>
+        <span class="chip" tabindex="0" data-u="FitCoach AI prototype">Streamlit</span>
+        <span class="chip" tabindex="0" data-u="Line Chart Builder (JavaFX)">Java</span>
+        <span class="chip" tabindex="0" data-u="Alertify GPS prototype">Kotlin</span>
+        <span class="chip" tabindex="0" data-u="All projects">Git</span></div></div>
+      <div class="sk"><h3>Databases &amp; cloud</h3><div class="chips">
+        <span class="chip core" tabindex="0" data-u="Hotel Excelsior DB">Oracle</span>
+        <span class="chip" tabindex="0" data-u="FitCoach AI, Alertify, MagicDodge">Firebase</span>
+        <span class="chip" tabindex="0" data-u="FitCoach AI local storage">SQLite</span>
+        <span class="chip" tabindex="0" data-u="MagicDodge session uploads">MongoDB</span>
+        <span class="chip" tabindex="0" data-u="Coursework">MySQL</span></div></div>
+      <div class="sk"><h3>Hardware &amp; IoT</h3><div class="chips">
+        <span class="chip" tabindex="0" data-u="MagicDodge sensor wand">ESP32</span>
+        <span class="chip" tabindex="0" data-u="MagicDodge gyroscope">MPU6050</span>
+        <span class="chip" tabindex="0" data-u="MagicDodge heart-rate watch">Bluetooth LE</span>
+        <span class="chip" tabindex="0" data-u="PETRONAS detector layouts">AutoCAD</span></div></div>
+      <div class="sk"><h3>Languages</h3><div class="chips">
+        <span class="chip core" tabindex="0" data-u="Native speaker">Malay</span>
+        <span class="chip core" tabindex="0" data-u="Full professional proficiency">English</span>
+        <span class="chip" tabindex="0" data-u="Elementary proficiency">German</span></div></div>
+    </div>
+    <p class="used" id="used" aria-live="polite">→ <b>Python</b> used in: PETRONAS LLM-AER, FitCoach AI, MagicDodge</p>
+  </div>
+</section>
+
+<section class="band" style="padding-block:72px">
+  <div class="wrap">
+    <div class="beyond">
+      <div class="pane">
+        <img src="img/graduation.jpg" alt="Amier receiving his degree at the UTP 26th Convocation" loading="lazy">
+        <div class="in">
+          <p class="kicker">education</p>
+          <h3 style="margin-top:8px">Bachelor of Information Technology (Hons)</h3>
+          <p class="sub">Big Data Analytics · Universiti Teknologi PETRONAS · 2023 – 2026 · CGPA 3.51, Second Class Upper · Dean's List ×4</p>
+        </div>
+      </div>
+      <div class="pane"><div class="in">
+        <p class="kicker">beyond the code</p>
+        <h3 style="margin-top:8px">Leadership</h3>
+        <ul class="lead">
+          <li><div><b>Team coordinator, gPBL 2026</b><span>7 students from Japan, Vietnam, Taiwan and Malaysia; presented the winning project.</span></div><em>2026</em></li>
+          <li><div><b>Technical delivery, PETRONAS PINCER</b><span>Industrial cybersecurity roundtable; also emceed the CEMS Working Group meeting.</span></div><em>2025</em></li>
+          <li><div><b>CTO, Alertify</b><span>Owned the prototype and technology roadmap in a 5-person startup team.</span></div><em>2025</em></li>
+          <li><div><b>Head of Logistics, Accessure</b><span>Led a 5-person team for an event with Noah's Ark Ipoh that reached 187 people and saw 7 cats adopted.</span></div><em>2025</em></li>
+          <li><div><b>Assistant Head of Logistics, CISS</b><span>Computer Information Sciences Student Society.</span></div><em>2023–25</em></li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <p class="kicker">contact</p>
+        <h2 style="margin-top:10px">Let's build something with <span>your data.</span></h2>
+        <p>Open to graduate roles in AI, digital transformation and data analytics, in Kuala Lumpur and Selangor: on-site, hybrid or remote.</p>
+        <div class="now">now building → <b>FitCoach AI full-stack app</b></div>
+      </div>
+      <div>
+        <div class="crow"><div><small>Email</small><span class="v" id="email">amierdanial9125@gmail.com</span></div><button class="btn primary sm" id="copy" type="button">Copy</button></div>
+        <div class="crow"><div><small>LinkedIn</small><a class="v" href="https://www.linkedin.com/in/amierfadzil" target="_blank" rel="noopener">linkedin.com/in/amierfadzil</a></div><a class="btn sm" href="https://www.linkedin.com/in/amierfadzil" target="_blank" rel="noopener">Open</a></div>
+        <div class="crow"><div><small>GitHub</small><a class="v" href="https://github.com/mierdanial" target="_blank" rel="noopener">github.com/mierdanial</a></div><a class="btn sm" href="https://github.com/mierdanial" target="_blank" rel="noopener">Open</a></div>
+        <div class="crow"><div><small>Resume · 1 page · PDF</small><span class="v">Amier_Danial_Resume.pdf</span></div><a class="btn primary sm dl" href="files/Amier_Danial_Resume.pdf" target="_blank" rel="noopener" data-file="Amier_Danial_Resume.pdf">Download</a></div>
+        <div class="crow"><div><small>Full CV · 2 pages · PDF</small><span class="v">Amier_Danial_CV.pdf</span></div><a class="btn sm dl" href="files/Amier_Danial_CV.pdf" target="_blank" rel="noopener" data-file="Amier_Danial_CV.pdf">Download</a></div>
+        <div class="crow"><div><small>Location</small><span class="v">Kajang, Selangor, Malaysia</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="tldr" aria-labelledby="tldr-title">
+  <div class="tl-in">
+    <div class="top" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+      <div><p class="kicker">the 30-second version</p><h3 id="tldr-title" style="margin-top:6px">Amier Danial, Data &amp; AI graduate</h3></div>
+      <button class="x" type="button" id="close-tldr" aria-label="Close">×</button>
+    </div>
+    <p style="color:var(--muted)">BIT (Hons) in Big Data Analytics from Universiti Teknologi PETRONAS (CGPA 3.51). Ex-PETRONAS intern who builds data and LLM tools that people use. Based in Kajang, Selangor and open to AI, digital transformation and data analyst roles.</p>
+    <div class="tl-cols">
+      <div><h4>Top results</h4><ul>
+        <li><b>99% accuracy</b> on an LLM compliance system at PETRONAS</li>
+        <li>Document reviews: <b>hours → under 15 minutes</b></li>
+        <li><b>555+ rules</b> and 500+ standards codified</li></ul></div>
+      <div><h4>Recognition</h4><ul>
+        <li><b>Gold</b>, IICIPC 2026 (FitCoach AI)</li>
+        <li><b>Silver</b>, IAM2026 (FitCoach AI)</li>
+        <li><b>Best Project</b>, gPBL 2026 Hanoi (MagicDodge)</li></ul></div>
+      <div><h4>Core skills</h4><ul>
+        <li><b>Data:</b> Python, SQL, Power BI, pandas</li>
+        <li><b>AI:</b> RAG, LLM APIs, prompt engineering</li>
+        <li><b>Build:</b> FastAPI, Flutter, Firebase, Oracle</li></ul></div>
+      <div><h4>Working style</h4><ul>
+        <li>Coordinated a 7-person team from 4 countries</li>
+        <li>CTO of a 5-person startup project</li>
+        <li>Comfortable presenting to judges and industry</li></ul></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn primary" href="#contact" id="tldr-contact">Get in touch</a>
+      <a class="btn" href="#projects" id="tldr-projects">See projects</a>
+      <a class="btn dl" href="files/Amier_Danial_Resume.pdf" target="_blank" rel="noopener" data-file="Amier_Danial_Resume.pdf">Download CV</a>
+    </div>
+  </div>
+</dialog>
+
+<footer><div class="wrap"><span>© 2026 Amier Danial Bin Mohd Fadzil</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* rotating role */
+  var roles=['AI & Digital Transformation Analyst','AI Analyst','AI Solutions Analyst','Data Analyst'], ri=0, roleEl=document.getElementById('role');
+  if(!reduce) setInterval(function(){ ri=(ri+1)%roles.length; roleEl.textContent=roles[ri]; },2600);
+
+  /* scroll progress + active nav */
+  var bar=document.getElementById('progress'), links=[].slice.call(document.querySelectorAll('.links a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+    var cur=-1; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<140) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on',i===cur); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* query result row highlight */
+  var rows=document.querySelectorAll('#res tbody tr'), k=0;
+  if(!reduce) setInterval(function(){ rows.forEach(function(r){r.classList.remove('hot');}); rows[k%rows.length].classList.add('hot'); k++; },1600);
+
+  /* skills "used in" */
+  var used=document.getElementById('used');
+  document.querySelectorAll('#skills-grid .chip').forEach(function(c){
+    function show(){ used.innerHTML='→ <b></b> used in: '; used.querySelector('b').textContent=c.textContent; used.appendChild(document.createTextNode(c.getAttribute('data-u'))); }
+    c.addEventListener('mouseenter',show); c.addEventListener('focus',show); c.addEventListener('click',show);
+  });
+
+  /* project filter */
+  var cards=[].slice.call(document.querySelectorAll('.pcard'));
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      var f=b.getAttribute('data-f');
+      cards.forEach(function(c){ c.hidden = !(f==='all' || (' '+c.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>-1); });
+    });
+  });
+
+  /* case studies */
+  var P={
+    fitcoach:{t:'FitCoach AI',m:'final year project · 2026 – now',aw:['🥇 Gold · IICIPC 2026','🥈 Silver · IAM2026','🏅 Best FYP nominee'],
+      img:[['fitcoach_app.jpg','FitCoach AI app overview'],['fc_coach.jpg','AI coach answering with five sources'],['fc_rag.jpg','Retrieved research shown to the user'],['fc_plan.jpg','Personalised training plan'],['fc_home.jpg','Home screen with weekly progress'],['fc_progress.jpg','Progress tracking']],
+      s:[['Problem','About 70% of users find static routines don’t match their goals or fitness level (ACE Fitness, 2024), and general chatbots can give made-up or unsafe advice.'],
+         ['What I built',['A RAG pipeline: a curated sports-science knowledge base (3,833 vectors) embedded with SentenceTransformers and searched with FAISS, so the LLM answers only from retrieved sources.','Plans personalised to goals, fitness level, equipment and injuries, plus an AI coach that shows the research it used.','Workout logging and a progress dashboard that tracks training volume and flags plateaus.','Started as a Streamlit prototype; now rebuilding as a full-stack Flutter + FastAPI app with Firebase Auth, Firestore and SQLite.']],
+         ['Result','Gold at IICIPC 2026 and Silver at IAM2026 (both won with the prototype). Nominated for UTP’s Best Final Year Project Award. Individual project.']],
+      st:['Python','RAG','FAISS','SentenceTransformers','OpenAI / OpenRouter','FastAPI','Flutter','Firebase','pandas','Plotly','Streamlit']},
+    ecommerce:{t:'E-Commerce Sales & Delivery Analysis',m:'SQL + Excel · individual · 2026',aw:[],
+      img:[['ecom_dashboard.jpg','Excel dashboard with KPI cards, pivot charts and slicers'],['ecom_reviews.jpg','Average review by delivery timing, and orders from one-time vs repeat customers']],
+      s:[['Question','Using 99,441 real orders from Olist, a Brazilian online marketplace (2016–2018): what drives revenue, delivery performance and customer satisfaction?'],
+         ['What I did',['Loaded 9 related tables into PostgreSQL with primary and foreign keys.','Ran 8 data-quality checks (missing and impossible dates, duplicate reviews, untranslated categories, partial months), logged a decision for each, and built cleaned views without changing the raw data.','Answered 6 business questions with joins, CTEs and window functions (LAG, RANK, running totals, medians).','Built a refreshable Excel dashboard: Power Query, PivotTables with calculated fields, GETPIVOTDATA KPI cards and slicers, checked against the SQL results.']],
+         ['Findings',['Late orders averaged 2.27 stars vs 4.29 on time, and 53.8% of them got 1 star.','Remote states wait 24–26 days but keep 4.24 stars because promises are met; Rio de Janeiro is late 2.7× as often as São Paulo.','Revenue grew 141% year on year through more orders, while the average order stayed at about BRL 136.','97% of customers bought only once.']],
+         ['Recommendation','Set realistic delivery estimates in high-late-rate states, warn customers early about delays, and encourage a second purchase.'],
+         ['Code','All SQL, the cleaning log and the Excel workbook are on GitHub: github.com/mierdanial/ecommerce-sales-analysis']],
+      st:['PostgreSQL','SQL (CTEs, window functions)','Excel','Power Query','PivotTables','Git']},
+    magicdodge:{t:'MagicDodge',m:'gPBL 2026 · Hanoi, Vietnam',aw:['🏆 Best Project · gPBL 2026'],
+      img:[['magicdodge_screens.jpg','Gameplay, wave rules and AI coach screens'],['md_wand.jpg','The ESP32 + MPU6050 sensor wand'],['md_present.jpg','Presenting MagicDodge to the judges'],['gpbl_award.jpg','With the gPBL certificate and prize']],
+      s:[['Problem','Most exercise games only test reflexes. MagicDodge makes players move and think at once: step to the right lane, recall which shape wins, and draw it in the air.'],
+         ['My part',['Built the AI coach: it summarises each session (score, accuracy, combos, per-shape reliability, heart-rate effort and past runs) and sends it to an LLM via OpenRouter for personal feedback.','Used JSON-schema structured output, ran the coach on a background thread so play never pauses, and added a fallback chain ending in an offline coach.','Kept feedback to performance and effort, never medical advice.','Supported the IoT wand and helped test and fix the gesture recognizer.','Coordinated our 7-person team from Japan, Vietnam, Taiwan and Malaysia, and presented to the judges.']],
+         ['System','ESP32 + MPU6050 wand streaming at 100 Hz over Wi-Fi, a modified $1 gesture recognizer, MediaPipe body tracking, Bluetooth heart rate, and session data uploaded to Firebase or MongoDB.'],
+         ['Result','Best Project among all teams at gPBL 2026.']],
+      st:['Python','Pygame','OpenRouter LLM','MediaPipe','OpenCV','ESP32','MPU6050','Bluetooth LE','Firebase','MongoDB']},
+    d3:{t:'Consumer Shopping Insights',m:'data visualization · 2026',aw:[],
+      img:[['d3_overview.jpg','KPI cards and income vs. online spend scatter plot'],['d3_heatmap.jpg','Heat map of online spend by city tier and preference'],['d3_parallel.jpg','Parallel coordinates of behaviour profiles']],
+      s:[['Goal','Explore how 11,789 consumers shop online and in store, across 25 variables including income, spend, tech-savviness, impulse buying, brand loyalty and city tier.'],
+         ['What it does',['KPI cards and a shopping-preference filter that updates the charts.','Click a city tier to drill into its demographic segments.','A heat map, parallel coordinates and a trellis plot (small multiples) for deeper comparison.','Child, Adult and Elderly themes that change fonts, colours and text size.']],
+         ['Finding','Monthly income showed no clear link to online spend, so income alone doesn’t predict how much people buy online.']],
+      st:['D3.js','JavaScript','HTML','CSS','CSV processing']},
+    alertify:{t:'Alertify',m:'capstone · technopreneurship · 2025',aw:['🏅 Best Capstone nominee'],
+      img:[['alertify_sos.jpg','Emergency SOS alert'],['al_location.jpg','Live location tracking prototype'],['al_flood.jpg','Flood update screens']],
+      s:[['Problem','Floods affect Malaysian families every year, but existing apps rarely combine real-time updates, location tracking and offline communication.'],
+         ['My part (CTO, team of 5)',['Coded the live GPS location tracking in Flutter on an OpenStreetMap map, and tested it on a real Android phone.','Designed the screens in Figma and planned the technology roadmap (AI flood prediction, IoT sensors, wearables).','The team also prototyped Firestore storage and offline Bluetooth communication.']],
+         ['Business side','Competitor analysis, a Business Model Canvas, freemium pricing, a market survey and 5-year financial projections with break-even analysis.']],
+      st:['Flutter','Firebase Firestore','OpenStreetMap','Geolocator','Bluetooth','Kotlin','Figma']},
+    hotel:{t:'Hotel Excelsior Database',m:'database systems · 2023',aw:[],
+      img:[['hotel_schema.jpg','Core schema with primary and foreign keys']],
+      s:[['Goal','Design a relational database for Hotel Excelsior Ipoh, a four-star hotel, covering guests, bookings, rooms, invoices, payments, staff, inventory, suppliers and utilities.'],
+         ['What we did',['Designed a 22-table relational schema and an EERD.','Implemented 19 tables in Oracle SQL with primary and foreign key constraints.','Stored shared data such as addresses once and referenced it by key.','Loaded and tested the database with 200+ sample records.']],
+         ['Looking back','Some tables, like Payment, link to too many others. Today I’d split payments by type to reduce empty columns and normalise further.']],
+      st:['Oracle SQL','DDL / DML','EERD','Data modelling']},
+    linechart:{t:'Line Chart Builder',m:'object-oriented programming · java',aw:[],
+      img:[['linechart.jpg','Line chart with 12 months of sample data'],['lc_login.jpg','Login screen']],
+      s:[['What it does','A JavaFX desktop app: users log in, name their chart, set axis titles and add data points that plot live. New users can register.'],
+         ['OOP design','Separate classes for chart data, a data manager, chart owners, and the login, registration and chart screens.']],
+      st:['Java','JavaFX','OOP']}
+  };
+  var dlg=document.getElementById('dlg'), dImg=document.getElementById('d-img'), thumbs=document.getElementById('d-thumbs');
+  function el(tag,txt,cls){var e=document.createElement(tag); if(txt!=null)e.textContent=txt; if(cls)e.className=cls; return e;}
+  function pick(list,i){
+    dImg.src='img/'+list[i][0]; dImg.alt=list[i][1];
+    [].forEach.call(thumbs.children,function(b,j){b.setAttribute('aria-current',j===i?'true':'false');});
+  }
+  function openP(id){
+    var p=P[id]; if(!p) return;
+    document.getElementById('d-title').textContent=p.t;
+    document.getElementById('d-meta').textContent=p.m;
+    var aw=document.getElementById('d-awards'); aw.innerHTML=''; p.aw.forEach(function(a){aw.appendChild(el('span',a,'aw'));}); aw.hidden=!p.aw.length;
+    var body=document.getElementById('d-body'); body.innerHTML='';
+    p.s.forEach(function(s){ var d=el('div'); d.appendChild(el('h4',s[0])); if(Array.isArray(s[1])){var ul=el('ul'); s[1].forEach(function(x){ul.appendChild(el('li',x));}); d.appendChild(ul);} else d.appendChild(el('p',s[1])); body.appendChild(d); });
+    var st=document.getElementById('d-stack'); st.innerHTML=''; p.st.forEach(function(x){st.appendChild(el('span',x,'chip'));});
+    thumbs.innerHTML=''; p.img.forEach(function(im,i){ var b=el('button'); b.type='button'; b.setAttribute('aria-label','Show image: '+im[1]); var t=el('img'); t.src='img/'+im[0]; t.alt=''; b.appendChild(t); b.addEventListener('click',function(){pick(p.img,i);}); thumbs.appendChild(b); });
+    thumbs.hidden=p.img.length<2; pick(p.img,0);
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  }
+  cards.forEach(function(c){ c.addEventListener('click',function(){openP(c.getAttribute('data-p'));}); });
+  document.getElementById('d-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+
+  /* copy email */
+  document.getElementById('copy').addEventListener('click',function(){
+    var b=this, t=document.getElementById('email').textContent;
+    function done(m){b.textContent=m; setTimeout(function(){b.textContent='Copy';},1800);}
+    function sel(){var r=document.createRange(); r.selectNodeContents(document.getElementById('email')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected');}
+    try{ navigator.clipboard.writeText(t).then(function(){done('Copied');},sel); }catch(e){ sel(); }
+  });
+
+  /* hero data network */
+  var cv=document.getElementById('net'), ctx=cv.getContext('2d'), W=0,H=0,pts=[],mouse={x:-999,y:-999},col='61,219,168';
+  function readCol(){ var c=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); var m=c.match(/^#([0-9a-f]{6})$/i); if(m){var n=parseInt(m[1],16); col=((n>>16)&255)+','+((n>>8)&255)+','+(n&255);} }
+  function size(){ var r=cv.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2); W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    var n=Math.round(Math.min(70,W*H/16000)); pts=[]; for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}); }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){ var p=pts[i];
+      if(!reduce){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+        var dx=mouse.x-p.x, dy=mouse.y-p.y, dd=dx*dx+dy*dy; if(dd<22000){p.x+=dx*.004;p.y+=dy*.004;} }
+      for(var j=i+1;j<pts.length;j++){ var q=pts[j], ex=p.x-q.x, ey=p.y-q.y, e=ex*ex+ey*ey; if(e<14000){ ctx.strokeStyle='rgba('+col+','+(0.35*(1-e/14000))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); } }
+      ctx.fillStyle='rgba('+col+',.8)'; ctx.beginPath(); ctx.arc(p.x,p.y,1.8,0,6.283); ctx.fill();
+    }
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  var hero=document.querySelector('.hero');
+  hero.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;});
+  hero.addEventListener('mouseleave',function(){mouse.x=mouse.y=-999;});
+  window.addEventListener('resize',function(){size(); if(reduce) draw();});
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readCol);
+  new MutationObserver(readCol).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  readCol(); size(); draw();
+
+  /* 30-second summary */
+  var tldr=document.getElementById('tldr');
+  function openT(){ if(tldr.showModal) tldr.showModal(); else tldr.setAttribute('open',''); }
+  document.getElementById('open-tldr').addEventListener('click',openT);
+  document.getElementById('close-tldr').addEventListener('click',function(){tldr.close();});
+  tldr.addEventListener('click',function(e){ if(e.target===tldr) tldr.close(); });
+  ['tldr-contact','tldr-projects'].forEach(function(id){ document.getElementById(id).addEventListener('click',function(){tldr.close();}); });
+
+  /* CV downloads: save through the viewer when it offers downloads, otherwise open the PDF in a new tab */
+  var dlApi=null, note=document.getElementById('dl-note');
+  function say(m){ note.textContent=m; if(m) setTimeout(function(){ if(note.textContent===m) note.textContent=''; },5000); }
+  document.querySelectorAll('a.dl').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(!dlApi) return; // plain link opens the PDF
+      e.preventDefault();
+      var name=a.getAttribute('data-file'), label=a.textContent;
+      a.textContent='Preparing…';
+      fetch('files/'+name).then(function(r){ if(!r.ok) throw new Error('fetch'); return r.blob(); })
+        .then(function(b){ return dlApi.save({filename:name,data:b}); })
+        .then(function(){ say('Saved '+name+'.'); })
+        .catch(function(err){
+          var c=err && err.code;
+          if(c==='declined') return;
+          if(c==='rate_limited'){ say('A download prompt is already open. Please finish that one first.'); return; }
+          if(c==='unavailable'||c==='not_granted'||c==='capability_disabled'||c==='capability_removed'||c==='host_unavailable'){ dlApi=null; say('Downloads aren’t available here. Use the link again to open the PDF.'); return; }
+          say('That download didn’t go through. You can open the PDF instead: '+a.href.split('/').pop());
+        })
+        .then(function(){ a.textContent=label; });
+    });
+  });
+  if(window.claude && typeof window.claude.use==='function'){
+    window.claude.use('downloads').then(function(d){ dlApi=d||null; }).catch(function(){ dlApi=null; });
+  }
+
+})();
+</script>
+</body></html>
