@@ -2,7 +2,7 @@
 
 My personal portfolio website, with my experience, projects and CV.
 
-Live site: https://mierdanial.github.io/Portfolio_Resume/
+Live site: https://amierportfolio.vercel.app/
 
 ## What's on it
 
