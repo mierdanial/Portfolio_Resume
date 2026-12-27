@@ -360,15 +360,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <div class="ticker" aria-hidden="true">
   <div class="track">
-    <span>Python</span><span>SQL</span><span>Power BI</span><span>RAG</span><span>LLM APIs</span><span>FAISS</span><span>FastAPI</span><span>Flutter</span><span>D3.js</span><span>Oracle</span><span>Firebase</span><span>MediaPipe</span><span>ESP32</span><span>pandas</span><span>Copilot Studio</span>
-    <span>Python</span><span>SQL</span><span>Power BI</span><span>RAG</span><span>LLM APIs</span><span>FAISS</span><span>FastAPI</span><span>Flutter</span><span>D3.js</span><span>Oracle</span><span>Firebase</span><span>MediaPipe</span><span>ESP32</span><span>pandas</span><span>Copilot Studio</span>
+    <span>Python</span><span>SQL</span><span>Power BI</span><span>RAG</span><span>LLM APIs</span><span>FAISS</span><span>FastAPI</span><span>Flutter</span><span>D3.js</span><span>PostgreSQL</span><span>Oracle</span><span>Firebase</span><span>ESP32</span><span>pandas</span><span>Copilot Studio</span>
+    <span>Python</span><span>SQL</span><span>Power BI</span><span>RAG</span><span>LLM APIs</span><span>FAISS</span><span>FastAPI</span><span>Flutter</span><span>D3.js</span><span>PostgreSQL</span><span>Oracle</span><span>Firebase</span><span>ESP32</span><span>pandas</span><span>Copilot Studio</span>
   </div>
 </div>
 
 <section id="about">
   <div class="wrap">
     <div class="stats" style="margin-bottom:72px">
-      <div class="stat"><b class="mono">99%</b><span>accuracy finding errors in engineering documents at PETRONAS</span></div>
+      <div class="stat"><b class="mono">99%</b><span>accuracy finding errors at PETRONAS, validated with an engineer on 10+ datasheets</span></div>
       <div class="stat"><b class="mono">555+</b><span>engineering rules codified into an AI review system</span></div>
       <div class="stat g"><b class="mono">3</b><span>international awards in 2026</span></div>
       <div class="stat"><b class="mono">4</b><span>countries in my award-winning gPBL team</span></div>
@@ -397,7 +397,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <thead><tr><th>project</th><th>metric</th><th>result</th></tr></thead>
             <tbody>
               <tr><td>PETRONAS LLM-AER</td><td>review time</td><td>hours → &lt;15 min</td></tr>
-              <tr><td>PETRONAS LLM-AER</td><td>error accuracy</td><td>99%</td></tr>
+              <tr><td>PETRONAS LLM-AER</td><td>accuracy</td><td>99% on 10+ datasheets</td></tr>
               <tr><td>FitCoach AI</td><td>awards</td><td>Gold + Silver</td></tr>
               <tr><td>MagicDodge</td><td>gPBL 2026</td><td>Best Project</td></tr>
               <tr><td>Degree</td><td>CGPA</td><td>3.51 · Dean's ×4</td></tr>
@@ -425,8 +425,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </div>
         <div class="proj-pill"><small>Internship project</small>Large Language Model-Based Augmented Engineering Review (LLM-AER) Compliance System</div>
         <ul class="pts">
-          <li><span>Built an LLM-powered compliance system in Python that reviews engineering documents with <b>99% accuracy</b> in identifying errors.</span></li>
-          <li><span>Cut review time from <b>several hours to under 15 minutes per document</b>, supporting PETRONAS's aim of 10–15% productivity gains.</span></li>
+          <li><span>Built an LLM-powered compliance system in Python that reviews engineering documents with <b>99% accuracy</b> in identifying errors, validated with an engineer on 10+ datasheets.</span></li>
+          <li><span>Cut review time from <b>several hours to under 15 minutes per document</b>.</span></li>
           <li><span>Worked with engineers to codify <b>555+ rules and 500+ standards</b> into the system.</span></li>
           <li><span>Connected LLM APIs and a Copilot Studio agent that report missing data, compliance risks and recommended actions.</span></li>
           <li><span>Built a <b>Power BI dashboard</b> and data templates so teams could track and find equipment files.</span></li>
@@ -435,7 +435,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="chips"><span class="chip">Python</span><span class="chip">LLM APIs</span><span class="chip">Prompt engineering</span><span class="chip">Copilot Studio</span><span class="chip">Power BI</span><span class="chip">Excel</span></div>
       </div>
       <aside class="side">
-        <div class="big"><b>99%</b><span>accuracy identifying errors in engineering deliverables</span></div>
+        <div class="big"><b>99%</b><span>accuracy identifying errors, validated with an engineer on 10+ datasheets</span></div>
         <div class="big"><b>&lt;15 min</b><span>review time per document, down from several hours</span></div>
         <div class="big"><b>555+</b><span>rules and 500+ standards codified</span></div>
         <img src="img/pincer.jpg" alt="Amier at the PETRONAS PINCER cybersecurity roundtable stage" loading="lazy">
@@ -467,7 +467,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <div class="awards"><span class="aw">🥇 Gold · IICIPC 2026</span><span class="aw">🥈 Silver · IAM2026</span></div>
           <span class="meta">Final Year Project · 2026 – now</span>
           <h3>FitCoach AI</h3>
-          <p>A fitness coach that grounds every plan and answer in sports-science research using RAG, so advice is personal and traceable. Now a full-stack Flutter + FastAPI app.</p>
+          <p>A fitness coach that grounds every plan and answer in sports-science research using RAG, so advice is personal and traceable. Now being rebuilt as a full-stack Flutter + FastAPI app.</p>
           <div class="chips" style="margin-top:6px"><span class="chip">RAG</span><span class="chip">FAISS</span><span class="chip">FastAPI</span><span class="chip">Flutter</span><span class="chip">Firebase</span></div>
           <span class="open">Open case study</span>
         </div>
@@ -556,12 +556,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div class="legend"><span>Work &amp; projects</span><span class="l-aw">Awards</span><span class="l-ed">Education</span></div>
     <div class="tl">
+      <div class="ev award"><div class="card"><time>Dec 2026</time><b>Microsoft AI &amp; ML Engineering Professional Certificate</b><p>Five-course Coursera programme by Microsoft.</p></div></div>
+      <div class="ev award"><div class="card"><time>Dec 2026</time><b>Google AI for Data Analysis</b><p>Coursera course certificate, authorised by Google.</p></div></div>
       <div class="ev award"><div class="card"><time>Nov 2026</time><b>Understanding Digital Transformation</b><p>Coursera certificate, authorised by MyDIGITAL Corporation.</p></div></div>
       <div class="ev edu"><div class="card"><time>2026</time><b>Graduated, UTP 26th Convocation</b><p>BIT (Hons) Big Data Analytics · Second Class Upper · Dean's List ×4.</p></div></div>
       <div class="ev award"><div class="card"><time>Sep 2026</time><b>Gold, IICIPC 2026</b><p>International poster competition, STEM category, for FitCoach AI.</p></div></div>
       <div class="ev award"><div class="card"><time>Aug – Sep 2026</time><b>Best Project, gPBL 2026 Hanoi</b><p>MagicDodge, with Shibaura Institute of Technology and HUST.</p></div></div>
       <div class="ev award"><div class="card"><time>Jul 2026</time><b>Silver, IAM2026</b><p>International Innovation Arsvot Malaysia, for FitCoach AI.</p></div></div>
-      <div class="ev"><div class="card"><time>May – Dec 2025</time><b>PETRONAS internship</b><p>Built the LLM-AER compliance system: 99% accuracy, hours to under 15 minutes.</p></div></div>
+      <div class="ev"><div class="card"><time>May – Dec 2025</time><b>PETRONAS internship</b><p>Built the LLM-AER compliance system: hours to under 15 minutes, with 99% accuracy validated with an engineer on 10+ datasheets.</p></div></div>
       <div class="ev"><div class="card"><time>Jan 2025</time><b>Alertify, as CTO</b><p>Capstone startup project, nominated for Best Capstone.</p></div></div>
       <div class="ev"><div class="card"><time>Jan 2025</time><b>Head of Logistics, Accessure</b><p>Animal-welfare event with Noah's Ark Ipoh: 187 participants, 7 cats adopted.</p></div></div>
       <div class="ev"><div class="card"><time>2023</time><b>Hotel Excelsior database</b><p>First relational database project, built in Oracle SQL.</p></div></div>
@@ -580,7 +582,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="skills" id="skills-grid">
       <div class="sk"><h3>Data &amp; analytics</h3><div class="chips">
         <span class="chip core" tabindex="0" data-u="PETRONAS LLM-AER, FitCoach AI, MagicDodge">Python</span>
-        <span class="chip core" tabindex="0" data-u="Hotel Excelsior DB (Oracle SQL)">SQL</span>
+        <span class="chip core" tabindex="0" data-u="E-Commerce Sales &amp; Delivery Analysis (PostgreSQL), Hotel Excelsior DB (Oracle)">SQL</span>
         <span class="chip core" tabindex="0" data-u="PETRONAS equipment dashboard">Power BI</span>
         <span class="chip" tabindex="0" data-u="FitCoach AI analytics dashboard">pandas</span>
         <span class="chip" tabindex="0" data-u="Consumer Shopping Insights dashboard">D3.js</span>
@@ -592,26 +594,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <span class="chip core" tabindex="0" data-u="PETRONAS LLM-AER, FitCoach safety layer">Prompt engineering</span>
         <span class="chip" tabindex="0" data-u="FitCoach AI vector search">FAISS</span>
         <span class="chip" tabindex="0" data-u="FitCoach AI embeddings">SentenceTransformers</span>
-        <span class="chip" tabindex="0" data-u="PETRONAS compliance agent">Copilot Studio</span>
-        <span class="chip" tabindex="0" data-u="MagicDodge body tracking">MediaPipe</span></div></div>
+        <span class="chip" tabindex="0" data-u="PETRONAS compliance agent">Copilot Studio</span></div></div>
       <div class="sk"><h3>Apps &amp; engineering</h3><div class="chips">
         <span class="chip core" tabindex="0" data-u="FitCoach AI backend">FastAPI</span>
         <span class="chip" tabindex="0" data-u="FitCoach AI, Alertify">Flutter</span>
         <span class="chip" tabindex="0" data-u="FitCoach AI prototype">Streamlit</span>
         <span class="chip" tabindex="0" data-u="Line Chart Builder (JavaFX)">Java</span>
-        <span class="chip" tabindex="0" data-u="Alertify GPS prototype">Kotlin</span>
         <span class="chip" tabindex="0" data-u="All projects">Git</span></div></div>
       <div class="sk"><h3>Databases &amp; cloud</h3><div class="chips">
+        <span class="chip core" tabindex="0" data-u="E-Commerce Sales &amp; Delivery Analysis">PostgreSQL</span>
         <span class="chip core" tabindex="0" data-u="Hotel Excelsior DB">Oracle</span>
         <span class="chip" tabindex="0" data-u="FitCoach AI, Alertify, MagicDodge">Firebase</span>
         <span class="chip" tabindex="0" data-u="FitCoach AI local storage">SQLite</span>
-        <span class="chip" tabindex="0" data-u="MagicDodge session uploads">MongoDB</span>
         <span class="chip" tabindex="0" data-u="Coursework">MySQL</span></div></div>
       <div class="sk"><h3>Hardware &amp; IoT</h3><div class="chips">
         <span class="chip" tabindex="0" data-u="MagicDodge sensor wand">ESP32</span>
-        <span class="chip" tabindex="0" data-u="MagicDodge gyroscope">MPU6050</span>
-        <span class="chip" tabindex="0" data-u="MagicDodge heart-rate watch">Bluetooth LE</span>
-        <span class="chip" tabindex="0" data-u="PETRONAS detector layouts">AutoCAD</span></div></div>
+        <span class="chip" tabindex="0" data-u="MagicDodge gyroscope">MPU6050</span></div></div>
       <div class="sk"><h3>Languages</h3><div class="chips">
         <span class="chip core" tabindex="0" data-u="Native speaker">Malay</span>
         <span class="chip core" tabindex="0" data-u="Full professional proficiency">English</span>
@@ -677,7 +675,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p style="color:var(--muted)">BIT (Hons) in Big Data Analytics from Universiti Teknologi PETRONAS (CGPA 3.51). Ex-PETRONAS intern who builds data and LLM tools that people use. Based in Kajang, Selangor and open to AI, digital transformation and data analyst roles.</p>
     <div class="tl-cols">
       <div><h4>Top results</h4><ul>
-        <li><b>99% accuracy</b> on an LLM compliance system at PETRONAS</li>
+        <li><b>99% accuracy</b> on an LLM compliance system at PETRONAS, validated with an engineer on 10+ datasheets</li>
         <li>Document reviews: <b>hours → under 15 minutes</b></li>
         <li><b>555+ rules</b> and 500+ standards codified</li></ul></div>
       <div><h4>Recognition</h4><ul>
